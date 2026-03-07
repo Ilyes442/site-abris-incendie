@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="tableau de bord.css">
+    <title>Tableau de Bord</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">FireShield</div>
+            <ul class="nav-links">
+                <li><a href="acceuil abris incendie .html">Accueil</a></li>   
+                <li><a href="tableau de bord abris.html">tableau de bord</a></li>
+                <li><a href="Alerte.html">Alarme</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h1>Tableau de Bord</h1>
+         <!-- carte au top de la page -->
+        <div class="dashboard-overview">
+            <div class="card">
+                <div class="card-title">Température Extérieure</div>
+                <div class="card-value danger">37.2 °C</div>
+                <div class="card-trend trend-up">↑ +2.5°C (1h)</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">Humidité Relative</div>
+                <div class="card-value warning">12%</div>
+                <div class="card-trend trend-down">↓ -3% (1h)</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">Vitesse du Vent</div>
+                <div class="card-value warning">28 km/h</div>
+                <div class="card-trend trend-up">↑ +7 km/h (1h)</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">Risque d'Incendie</div>
+                <div class="card-value danger">Très Élevé</div>
+                <div class="card-trend trend-up">↑ Augmentation</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="main-content">
+                <div class="chart-container">
+                    <h2>Température (24 dernières heures)</h2>
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h2>Indice de Qualité de l'Air</h2>
+                    <canvas id="airQualityChart"></canvas>
+                </div>
+                
+                <div class="alerts-container">
+                    <h2>Alertes Récentes</h2>
+                    <div class="alert alert-danger">
+                        <div>
+                            <strong>ALERTE CRITIQUE</strong>: Détection de fumée au capteur Nord-Est (S12)
+                        </div>
+                        <div class="alert-time">Il y a 23 min</div>
+                    </div>
+                    <div class="alert alert-warning">
+                        <div>
+                            <strong>AVERTISSEMENT</strong>: Température élevée au capteur Sud (S07)
+                        </div>
+                        <div class="alert-time">Il y a 47 min</div>
+                    </div>
+                    <div class="alert alert-info">
+                        <div>
+                            <strong>INFO</strong>: Batterie faible au capteur Ouest (S04)
+                        </div>
+                        <div class="alert-time">Il y a 2h</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="map-container">
+                    <h2>Carte des Capteurs</h2>
+                    <div id="sensorMap" style="position: relative; background-image: url('/api/placeholder/400/320'); background-size: cover; height: 320px;">
+                        <!-- Les marqueurs de capteurs seront ajoutés par JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="weather-info">
+                    <h2>Conditions Météorologiques</h2>
+                    <div class="weather-details">
+                        <div class="weather-item">
+                            <span class="weather-label">Direction du Vent</span>
+                            <span class="weather-value">Sud-Est</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="weather-label">Point de Rosée</span>
+                            <span class="weather-value">5.2 °C</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="weather-label">Pression</span>
+                            <span class="weather-value">1013 hPa</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="weather-label">Visibilité</span>
+                            <span class="weather-value">8.7 km</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="status-list">
+                    <h2>État des Systèmes</h2>
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div>Détecteurs de température (18/18)</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div>Détecteurs de fumée (17/18)</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div>Anémomètres (6/6)</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator inactive"></div>
+                        <div>Communication radio (Perturbée)</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div>Alimentation principale (OK)</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div>Batterie de secours (83%)</div>
+                    </div>
+                </div>
+                
+                <div class="sensor-list">
+                    <h2>Capteurs Critiques</h2>
+                    <div class="sensor-item">
+                        <div class="sensor-name">S12 (Nord-Est)</div>
+                        <div class="sensor-value danger">42.8 °C</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-name">S07 (Sud)</div>
+                        <div class="sensor-value warning">39.5 °C</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-name">S03 (Nord-Ouest)</div>
+                        <div class="sensor-value warning">38.2 °C</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-name">S09 (Est)</div>
+                        <div class="sensor-value safe">34.1 °C</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 FireShield - Système d'Abri Anti-Incendie</p>
+    </footer>
+
+    <!-- Bibliotheque pour les graphiques -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <script>
+        // Attendez que le DOM soit complètement chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            // Données pour le graphique de température (en bâtons)
+            const temperatureData = {
+                labels: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+                datasets: [{
+                    label: 'Température (°C)',
+                    data: [22, 21, 20, 21, 24, 28, 32, 35, 37, 36, 33, 30],
+                    backgroundColor: 'rgba(255, 69, 0, 0.7)',
+                    borderColor: '#ff4500',
+                    borderWidth: 1
+                }]
+            };
+
+            // Création du graphique de température (en bâtons)
+            const temperatureCtx = document.getElementById('temperatureChart').getContext('2d');
+            const temperatureChart = new Chart(temperatureCtx, {
+                type: 'bar',
+                data: temperatureData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 15,
+                            max: 45,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#e0e0e0'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#e0e0e0'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e0e0e0'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Données pour la qualité de l'air (représentation radar)
+            const airQualityData = {
+                labels: ['Bon', 'Moyen', 'Dégradé', 'Mauvais', 'Très Mauvais', 'Extrêmement Mauvais'],
+                datasets: [{
+                    label: 'Niveau actuel',
+                    data: [20, 30, 40, 80, 160, 30],
+                    backgroundColor: 'rgba(255, 87, 34, 0.2)',
+                    borderColor: 'rgba(255, 87, 34, 0.8)',
+                    borderWidth: 2,
+                    fill: true,
+                    pointBackgroundColor: '#ff5722',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#ff5722',
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            };
+
+            // Création du graphique de qualité de l'air (radar)
+            const airQualityCtx = document.getElementById('airQualityChart').getContext('2d');
+            const airQualityChart = new Chart(airQualityCtx, {
+                type: 'radar',
+                data: airQualityData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            tension: 0.2
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            },
+                            pointLabels: {
+                                color: '#e0e0e0',
+                                font: {
+                                    size: 12
+                                }
+                            },
+                            ticks: {
+                                display: true,
+                                backdropColor: 'transparent',
+                                color: '#e0e0e0',
+                                z: 1,
+                                // Limiter le nombre de ticks pour éviter l'extension infinie
+                                maxTicksLimit: 5
+                            },
+                            min: 0,
+                            max: 200  // Définir une valeur maximale fixe
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e0e0e0'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Indice: ' + context.raw;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Création de la mini-carte avec des capteurs
+            const sensorMap = document.getElementById('sensorMap');
+            
+            // Définition des capteurs sur la carte
+            const sensors = [
+                { id: 'S01', x: 20, y: 30, status: 'normal', temp: '32.1 °C', name: 'Nord' },
+                { id: 'S02', x: 50, y: 20, status: 'normal', temp: '33.5 °C', name: 'Nord-Est' },
+                { id: 'S03', x: 80, y: 30, status: 'warning', temp: '38.2 °C', name: 'Nord-Ouest' },
+                { id: 'S04', x: 15, y: 65, status: 'normal', temp: '31.7 °C', name: 'Ouest' },
+                { id: 'S05', x: 85, y: 65, status: 'normal', temp: '33.2 °C', name: 'Est' },
+                { id: 'S06', x: 35, y: 80, status: 'normal', temp: '34.8 °C', name: 'Sud-Ouest' },
+                { id: 'S07', x: 50, y: 90, status: 'warning', temp: '39.5 °C', name: 'Sud' },
+                { id: 'S08', x: 65, y: 80, status: 'normal', temp: '36.2 °C', name: 'Sud-Est' },
+                { id: 'S09', x: 90, y: 50, status: 'normal', temp: '34.1 °C', name: 'Est' },
+                { id: 'S10', x: 10, y: 50, status: 'normal', temp: '33.8 °C', name: 'Ouest' },
+                { id: 'S11', x: 40, y: 50, status: 'normal', temp: '35.3 °C', name: 'Centre' },
+                { id: 'S12', x: 70, y: 40, status: 'danger', temp: '42.8 °C', name: 'Nord-Est' }
+            ];
+            
+            // Ajout des capteurs à la carte
+            sensors.forEach(sensor => {
+                const marker = document.createElement('div');
+                marker.className = `sensor-marker marker-${sensor.status}`;
+                marker.style.left = `${sensor.x}%`;
+                marker.style.top = `${sensor.y}%`;
+                
+                const tooltip = document.createElement('div');
+                tooltip.className = 'sensor-tooltip';
+                tooltip.textContent = `${sensor.id} (${sensor.name}): ${sensor.temp}`;
+                tooltip.style.bottom = '25px';
+                tooltip.style.left = '0';
+                tooltip.style.transform = 'translateX(-50%)';
+                
+                marker.appendChild(tooltip);
+                sensorMap.appendChild(marker);
+                
+                // Ajout d'événement pour afficher les infos au survol
+                marker.addEventListener('mouseover', function() {
+                    tooltip.style.opacity = '1';
+                });
+                
+                marker.addEventListener('mouseout', function() {
+                    tooltip.style.opacity = '0';
+                });
+            });
+            
+            // Simulation de mises à jour en temps réel
+            setInterval(function() {
+                // Mise à jour aléatoire des valeurs de température
+                const tempElement = document.querySelector('.card:nth-child(1) .card-value');
+                const currentTemp = parseFloat(tempElement.textContent);
+                const randomChange = (Math.random() * 0.4) - 0.2;
+                tempElement.textContent = (currentTemp + randomChange).toFixed(1) + ' °C';
+                
+                // Mise à jour aléatoire pour les autres indicateurs
+                const humidityElement = document.querySelector('.card:nth-child(2) .card-value');
+                const currentHumidity = parseInt(humidityElement.textContent);
+                const humidityChange = Math.floor(Math.random() * 2) - 1;
+                humidityElement.textContent = Math.max(8, Math.min(20, currentHumidity + humidityChange)) + '%';
+                
+                const windElement = document.querySelector('.card:nth-child(3) .card-value');
+                const currentWind = parseInt(windElement.textContent);
+                const windChange = Math.floor(Math.random() * 3) - 1;
+                windElement.textContent = Math.max(20, Math.min(35, currentWind + windChange)) + ' km/h';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

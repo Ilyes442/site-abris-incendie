@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="alerte.css">
+    <title>Déclenchement d'Alertes - FireShield</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">FireShield</div>
+            <ul class="nav-links">
+                <li><a href="acceuil abris incendie .html">Accueil</a></li>   
+                <li><a href="tableau de bord abris.html">tableau de bord</a></li>
+                <li><a href="Alerte.html">Alarme</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h1>Déclenchement d'Alertes</h1>
+        
+        <div class="alert-panel">
+            <div class="panel-title">Système de Déclenchement Rapide</div>
+        </div>
+        
+        <div class="alert-grid">
+            <div class="alert-button fire">
+                <div class="button-icon fire-icon">🔥</div>
+                <div class="button-title">Alerte Incendie</div>
+                <div class="button-desc">Déclenche l'alarme incendie et notifie tous les services d'urgence</div>
+            </div>
+            
+            <div class="alert-button evacuation">
+                <div class="button-icon evacuation-icon">🚶</div>
+                <div class="button-title">Évacuation</div>
+                <div class="button-desc">Lance la procédure d'évacuation avec messages vocaux</div>
+            </div>
+            
+            <div class="alert-button medical">
+                <div class="button-icon medical-icon">🚑</div>
+                <div class="button-title">Urgence Médicale</div>
+                <div class="button-desc">Alerte l'équipe de premiers secours et les services médicaux</div>
+            </div>
+            
+            <div class="alert-button security">
+                <div class="button-icon security-icon">🔒</div>
+                <div class="button-title">Alerte Sécurité</div>
+                <div class="button-desc">Déclenche le protocole de sécurité et notifie les agents</div>
+            </div>
+            
+            <div class="alert-button test">
+                <div class="button-icon test-icon">🔄</div>
+                <div class="button-title">Test du Système</div>
+                <div class="button-desc">Lance un test complet des systèmes d'alerte</div>
+            </div>
+            
+            <div class="alert-button cancel">
+                <div class="button-icon cancel-icon">🛑</div>
+                <div class="button-title">Annuler Alertes</div>
+                <div class="button-desc">Annule toutes les alertes actives et réinitialise le système</div>
+            </div>
+        </div>
+        
+        <div class="zones-selector">
+            <div class="zones-title">Sélectionner les Zones à Alerter:</div>
+            <div class="zones-grid">
+                <div class="zone-card selected">
+                    <div class="zone-icon">A</div>
+                    <div class="zone-info">
+                        <div class="zone-name"> CAPTEUR A - Principale</div>
+                        <div class="zone-details">Exterieur </div>
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-icon">B</div>
+                    <div class="zone-info">
+                        <div class="zone-name">CAPTEUR B - Est</div>
+                        <div class="zone-details">Exterieur</div>
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-icon">C</div>
+                    <div class="zone-info">
+                        <div class="zone-name">CAPTEUR  C - Sud</div>
+                        <div class="zone-details">interieur </div>
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-icon">D</div>
+                    <div class="zone-info">
+                        <div class="zone-name">CAPTEUR  D - Ouest</div>
+                        <div class="zone-details">interieur</div>
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-icon">E</div>
+                    <div class="zone-info">
+                        <div class="zone-name">CAPTEUR E - Nord</div>
+                        <div class="zone-details">Extérieur</div>
+                    </div>
+                </div>
+                
+                <div class="zone-card">
+                    <div class="zone-icon">F</div>
+                    <div class="zone-info">
+                        <div class="zone-name">CAPTEUR F - Sous-sol</div>
+                        <div class="zone-details">interieur</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert-map">
+            <h2>Carte des Zones</h2>
+            <div class="map-container">
+                <div class="map-zone selected" style="top: 20px; left: 20px; width: 150px; height: 80px;">
+                    Zone A
+                </div>
+                <div class="map-zone" style="top: 20px; right: 20px; width: 100px; height: 80px;">
+                    Zone E
+                </div>
+                <div class="map-zone" style="top: 120px; left: 20px; width: 150px; height: 80px;">
+                    Zone D
+                </div>
+                <div class="map-zone" style="top: 120px; right: 20px; width: 100px; height: 80px;">
+                    Zone B
+                </div>
+                <div class="map-zone" style="bottom: 20px; left: 20px; width: 150px; height: 80px;">
+                    Zone F
+                </div>
+                <div class="map-zone" style="bottom: 20px; right: 20px; width: 100px; height: 80px;">
+                    Zone C
+                </div>
+            </div>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <div class="legend-color color-normal"></div>
+                    <div>Non sélectionnée</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-selected"></div>
+                    <div>Sélectionnée</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-active"></div>
+                    <div>Alerte active</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="active-alerts">
+            <div class="active-alerts-title">
+                <h2>Alertes Actives</h2>
+                <div class="alert-count">0</div>
+            </div>
+            <div class="no-alerts">
+                Aucune alerte active actuellement
+            </div>
+            <!-- Les alertes actives apparaîtront ici -->
+        </div>
+    </main>
+    
+    <div class="confirmation-modal" id="fireModal">
+        <div class="modal-content">
+            <div class="modal-icon fire-icon">🔥</div>
+            <div class="modal-title">CONFIRMER L'ALERTE INCENDIE</div>
+            <div class="modal-message">
+                Vous êtes sur le point de déclencher une alerte incendie pour les zones sélectionnées. 
+                Cette action va activer les sirènes d'alarme et notifier les services d'urgence.
+                <br><br>
+                Êtes-vous sûr de vouloir continuer?
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-button cancel">Annuler</button>
+                <button class="modal-button confirm">Confirmer</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion du clic sur les zones
+            const zoneCards = document.querySelectorAll('.zone-card');
+            const mapZones = document.querySelectorAll('.map-zone');
+            
+            zoneCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    
+                    // Synchroniser la sélection avec la carte
+                    const zoneName = this.querySelector('.zone-name').textContent.split(' ')[0] + ' ' + this.querySelector('.zone-name').textContent.split(' ')[1];
+                    mapZones.forEach(zone => {
+                        if (zone.textContent.trim() === zoneName.trim()) {
+                            zone.classList.toggle('selected');
+                        }
+                    });
+                });
+            });
+            
+            mapZones.forEach(zone => {
+                zone.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    
+                    // Synchroniser la sélection avec les cartes
+                    const zoneName = this.textContent.trim();
+                    zoneCards.forEach(card => {
+                        const cardZoneName = card.querySelector('.zone-name').textContent.split(' ')[0] + ' ' + card.querySelector('.zone-name').textContent.split(' ')[1];
+                        if (cardZoneName.trim() === zoneName) {
+                            card.classList.toggle('selected');
+                        }
+                    });
+                });
+            });
+            
+            // Gestion du clic sur les boutons d'alerte
+            const alertButtons = document.querySelectorAll('.alert-button');
+            const fireModal = document.getElementById('fireModal');
+            
+            alertButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Vérifier s'il y a des zones sélectionnées
+                    const selectedZones = document.querySelectorAll('.zone-card.selected');
+                    if (selectedZones.length === 0 && !this.classList.contains('cancel')) {
+                        alert('Veuillez sélectionner au moins une zone avant de déclencher une alerte.');
+                        return;
+                    }
+                    
+                    // Afficher la modal appropriée selon le type d'alerte
+                    if (this.classList.contains('fire')) {
+                        fireModal.style.display = 'flex';
+                    } else if (this.classList.contains('evacuation')) {
+                        // Simuler une confirmation pour l'exemple
+                        if (confirm('Confirmer le déclenchement de l\'évacuation?')) {
+                            addActiveAlert('evacuation');
+                        }
+                    } else if (this.classList.contains('medical')) {
+                        if (confirm('Confirmer l\'alerte médicale?')) {
+                            addActiveAlert('medical');
+                        }
+                    } else if (this.classList.contains('security')) {
+                        if (confirm('Confirmer l\'alerte de sécurité?')) {
+                            addActiveAlert('security');
+                        }
+                    } else if (this.classList.contains('test')) {
+                        if (confirm('Lancer un test des systèmes d\'alerte?')) {
+                            alert('Test lancé avec succès.');
+                        }
+                    } else if (this.classList.contains('cancel')) {
+                        if (confirm('Êtes-vous sûr de vouloir annuler toutes les alertes actives?')) {
+                            clearActiveAlerts();
+                        }
+                    }
+                });
+            });
+            
+            // Gestion de la confirmation dans la modal
+            const cancelButton = document.querySelector('.modal-button.cancel');
+            const confirmButton = document.querySelector('.modal-button.confirm');
+            
+            cancelButton.addEventListener('click', function() {
+                fireModal.style.display = 'none';
+            });
+            
+            confirmButton.addEventListener('click', function() {
+                fireModal.style.display = 'none';
+                addActiveAlert('fire');
+            });
+            
+            // Fonction pour ajouter une alerte active
+            function addActiveAlert(type) {
+                // Récupérer les zones sélectionnées
+                const selectedZones = document.querySelectorAll('.zone-card.selected');
+                const zonesList = Array.from(selectedZones).map(zone => zone.querySelector('.zone-name').textContent);
+                
+                // Créer l'alerte avec les détails
+                const alertsContainer = document.querySelector('.active-alerts');
+                const noAlertsMessage = document.querySelector('.no-alerts');
+                
+                if (noAlertsMessage) {
+                    noAlertsMessage.style.display = 'none';
+                }
+                
+                // Déterminer l'icône et le titre selon le type
+                let icon, title;
+                switch(type) {
+                    case 'fire':
+                        icon = '🔥';
+                        title = 'Alerte Incendie';
+                        break;
+                    case 'evacuation':
+                        icon = '🚶';
+                        title = 'Évacuation';
+                        break;
+                    case 'medical':
+                        icon = '🚑';
+                        title = 'Urgence Médicale';
+                        break;
+                    case 'security':
+                        icon = '🔒';
+                        title = 'Alerte Sécurité';
+                        break;
+                }
+                
+                // Créer l'élément de l'alerte
+                const alertCard = document.createElement('div');
+                alertCard.className = `alert-card ${type}`;
+                alertCard.innerHTML = `
+                    <div class="alert-info">
+                        <div class="alert-type-icon ${type}">${icon}</div>
+                        <div class="alert-details">
+                            <div class="alert-type">${title}</div>
+                            <div class="alert-location">${zonesList.join(', ')}</div>
+                            <div class="alert-time">Déclenchée à l'instant</div>
+                        </div></div>
+                    </div>
+                    <div class="alert-actions">
+                        <button onclick="removeAlert(this.parentNode.parentNode)">Arrêter</button>
+                    </div>
+                `;
+                
+                alertsContainer.appendChild(alertCard);
+                
+                // Mettre à jour le compteur d'alertes
+                updateAlertCount();
+                
+                // Afficher une notification
+                alert(`${title} activée pour les zones: ${zonesList.join(', ')}`);
+            }
+            
+            // Fonction pour supprimer une alerte active
+            function removeAlert(alertCard) {
+                alertCard.remove();
+                updateAlertCount();
+                
+                // Afficher le message "aucune alerte" si nécessaire
+                const activeAlerts = document.querySelectorAll('.alert-card');
+                if (activeAlerts.length === 0) {
+                    const noAlertsMessage = document.createElement('div');
+                    noAlertsMessage.className = 'no-alerts';
+                    noAlertsMessage.textContent = 'Aucune alerte active actuellement';
+                    document.querySelector('.active-alerts').appendChild(noAlertsMessage);
+                }
+            }
+            
+            // Fonction globale pour supprimer toutes les alertes
+            function clearActiveAlerts() {
+                const alertCards = document.querySelectorAll('.alert-card');
+                alertCards.forEach(card => {
+                    card.remove();
+                });
+                
+                // Réinitialiser le compteur
+                updateAlertCount();
+                
+                // Afficher le message "aucune alerte"
+                const noAlertsMessage = document.createElement('div');
+                noAlertsMessage.className = 'no-alerts';
+                noAlertsMessage.textContent = 'Aucune alerte active actuellement';
+                document.querySelector('.active-alerts').appendChild(noAlertsMessage);
+            }
+            
+            // Mettre à jour le compteur d'alertes
+            function updateAlertCount() {
+                const alertCount = document.querySelector('.alert-count');
+                const activeAlerts = document.querySelectorAll('.alert-card');
+                alertCount.textContent = activeAlerts.length;
+            }
+            
+            // Fermer la modal en cliquant en dehors
+            window.addEventListener('click', function(event) {
+                if (event.target === fireModal) {
+                    fireModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
