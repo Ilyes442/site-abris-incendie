@@ -1,1 +1,447 @@
-acceuil abris incendie .html
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abri Anti-Incendie - Système de surveillance des feux de forêt</title>
+    <link rel="stylesheet" href="accueil.css">
+    <!-- Ajout de Chart.js -->      
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- Ajout de Leaflet pour la carte -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 10px;
+        }
+        .sensor-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 0, 0, 0.6);
+            color: white;
+            font-weight: bold;
+            border-radius: 50%;
+            border: 2px solid white;
+            text-align: center;
+        }
+        .sensor-marker.normal {
+            background-color: rgba(0, 128, 0, 0.6);
+        }
+        .sensor-marker.warning {
+            background-color: rgba(255, 165, 0, 0.6);
+        }
+        .sensor-marker.danger {
+            background-color: rgba(255, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span>🔥</span> FireShield
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>   
+                    <li><a href="tableau-de-bord.html">tableau de bord</a></li>
+                    <li><a href="alerte.html">Alarme</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Système de surveillance des feux de forêt</h1>
+        <p>Notre réseau d'abris anti-incendie équipés de capteurs thermiques fournit des données en temps réel pour aider à prévenir et à combattre les feux de forêt.</p>
+        <div>
+            <a href="tableau-de-bord.html" class="btn btn-primary">Voir le tableau de bord</a>
+            <a href="alerte.html" class="btn btn-secondary">Déclencher une alerte</a>
+        </div>
+    </section>
+
+    <!-- carte section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Caractéristiques de nos abris</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🔥</div>
+                    <h3>Détection précoce</h3>
+                    <p>Nos capteurs thermiques de pointe peuvent détecter les variations de température anormales bien avant qu'un incendie ne se déclare.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📡</div>
+                    <h3>Transmission en temps réel</h3>
+                    <p>Les données sont transmises en temps réel aux centres de contrôle et aux équipes de pompiers sur le terrain.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔋</div>
+                    <h3>Autonomie énergétique</h3>
+                    <p>Équipés de panneaux solaires et de batteries haute capacité, nos abris fonctionnent de manière autonome même dans les zones isolées.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- tableau de bord -->
+    <section class="section" style="background-color: #111;">
+        <div class="container">
+            <h2 class="section-title">Aperçu globale de l'abris</h2>
+            <div class="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 class="temp-normal" id="temp-display">24°C</h3>
+                        <p>Température moyenne</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="humidity-display">42%</h3>
+                        <p>Humidité</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="wind-display">12 km/h</h3>
+                        <p>Vitesse du vent</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="temp-normal" id="alerts-display">0</h3>
+                        <p>Alertes actives</p>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tableau-de-bord.html" class="btn btn-primary">Accéder au tableau de bord complet</a>
+            </div>
+        </div>
+    </section>
+
+<!-- Map -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Réseau d'abris</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Consultez l'emplacement de nos abris anti-incendie et l'état actuel de chaque capteur.</p>
+        <div id="map"></div>
+    </div>
+</section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background-color: var(--primary-color); color: var(--text-light);">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title" style="color: var(--text-light);">Rejoignez notre réseau de protection</h2>
+            <p style="max-width: 800px; margin: 0 auto 2rem auto;">Vous êtes propriétaire forestier ou gestionnaire d'un parc naturel ? Contactez-nous pour installer des abris anti-incendie sur votre terrain.</p>
+            <a href="mailto:snoussi.ilyes2006@gmail.com" class="btn" style="background-color: var(--dark-color); color: var(--text-light); border: 2px solid var(--text-light);">Contactez-nous</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>AbriProtect</h3>
+                    <p>Une solution innovante pour la prévention et la surveillance des feux de forêt.</p>
+                </div>
+                <div>
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="tableau-de-bord.html">Tableau de bord</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>📱 +33 6 12 34 56 78</li>
+                        <li>📧 info@abriprotect.fr</li>
+                        <li>📍 123 Avenue des Forêts, 75000 Paris</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AbriProtect. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Configuration du graphique
+        let temperatureChart;
+        let temperatureData = {
+            labels: [],
+            datasets: [{
+                label: 'Température (°C)',
+                data: [],
+                borderColor: '#ff0000',
+                backgroundColor: 'rgba(255, 0, 0, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        };
+
+        // Données des capteurs (abris)
+        const sensors = [
+            { id: 1, name: "Abri #1", lat: 46.603354, lng: 1.888334, temp: 24.3, status: "normal" },
+            { id: 2, name: "Abri #2", lat: 46.654218, lng: 1.986695, temp: 25.7, status: "normal" },
+            { id: 3, name: "Abri #3", lat: 46.581087, lng: 1.967126, temp: 22.1, status: "normal" },
+            { id: 4, name: "Abri #4", lat: 46.625478, lng: 1.837523, temp: 28.5, status: "warning" },
+            { id: 5, name: "Abri #5", lat: 46.578912, lng: 1.912341, temp: 23.8, status: "normal" }
+        ];
+
+        // Initialisation du graphique et de la carte quand le document est chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            // Création du graphique de température
+            const ctx = document.getElementById('temperatureChart').getContext('2d');
+            temperatureChart = new Chart(ctx, {
+                type: 'line',
+                data: temperatureData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 15,
+                            max: 40,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#ffffff'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#ffffff'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    }
+                }
+            });
+            
+            // Initialiser la carte
+            initMap();
+            
+            // Démarrer la mise à jour en temps réel
+            startRealtimeUpdates();
+        });
+
+        // Fonction pour générer des données de température aléatoires
+        function getRandomTemperature() {
+            // Base 24°C avec variation de ±3°C
+            return (Math.random() * 6 - 3 + 24).toFixed(1);
+        }
+
+        // Fonction pour générer des données d'humidité aléatoires
+        function getRandomHumidity() {
+            // Base 42% avec variation de ±5%
+            return Math.floor(Math.random() * 10 - 5 + 42);
+        }
+
+        // Fonction pour générer des données de vent aléatoires
+        function getRandomWind() {
+            // Base 12 km/h avec variation de ±3 km/h
+            return Math.floor(Math.random() * 6 - 3 + 12);
+        }
+
+        // Obtenir l'heure actuelle sous forme de chaîne HH:MM:SS
+        function getCurrentTime() {
+            const now = new Date();
+            return now.getHours().toString().padStart(2, '0') + ':' + 
+                   now.getMinutes().toString().padStart(2, '0') + ':' + 
+                   now.getSeconds().toString().padStart(2, '0');
+        }
+
+        // Mettre à jour le graphique avec de nouvelles données
+        function updateChart() {
+            const newTemp = getRandomTemperature();
+            const newHumidity = getRandomHumidity();
+            const newWind = getRandomWind();
+            const currentTime = getCurrentTime();
+            
+            // Mettre à jour les affichages statistiques
+            document.getElementById('temp-display').textContent = newTemp + '°C';
+            document.getElementById('humidity-display').textContent = newHumidity + '%';
+            document.getElementById('wind-display').textContent = newWind + ' km/h';
+            
+            // Changer la classe de température selon la valeur
+            const tempDisplay = document.getElementById('temp-display');
+            if (newTemp > 30) {
+                tempDisplay.className = 'temp-high';
+            } else if (newTemp < 20) {
+                tempDisplay.className = 'temp-low';
+            } else {
+                tempDisplay.className = 'temp-normal';
+            }
+            
+            // Ajouter les nouvelles données au graphique
+            if (temperatureData.labels.length > 20) {
+                // Garder seulement les 20 derniers points
+                temperatureData.labels.shift();
+                temperatureData.datasets[0].data.shift();
+            }
+            
+            temperatureData.labels.push(currentTime);
+            temperatureData.datasets[0].data.push(newTemp);
+            
+            // Mettre à jour le graphique
+            temperatureChart.update();
+            
+            // Mettre à jour également les marqueurs de la carte
+            updateMapMarkers();
+        }
+
+        // Fonction pour démarrer les mises à jour en temps réel
+        function startRealtimeUpdates() {
+            // Ajouter les données initiales (5 points)
+            for (let i = 0; i < 5; i++) {
+                const time = new Date();
+                time.setMinutes(time.getMinutes() - 5 + i);
+                const timeStr = time.getHours().toString().padStart(2, '0') + ':' + 
+                               time.getMinutes().toString().padStart(2, '0') + ':' + 
+                               time.getSeconds().toString().padStart(2, '0');
+                
+                temperatureData.labels.push(timeStr);
+                temperatureData.datasets[0].data.push(getRandomTemperature());
+            }
+            
+            // Mettre à jour le graphique
+            temperatureChart.update();
+            
+            // Mise à jour toutes les 3 secondes
+            setInterval(updateChart, 3000);
+        }
+
+        // Variables pour la carte
+        let map, markers = [];
+
+        // Initialisation de la carte
+        function initMap() {
+            // Créer la carte centrée sur la France
+            map = L.map('map').setView([46.603354, 1.888334], 10);
+            
+            // Ajouter une couche de carte OpenStreetMap
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 18
+            }).addTo(map);
+            
+            // Ajouter les marqueurs pour chaque capteur
+            sensors.forEach(sensor => {
+                const icon = L.divIcon({
+                    className: `sensor-marker ${sensor.status}`,
+                    html: `<div>${sensor.temp}°</div>`,
+                    iconSize: [40, 40]
+                });
+                
+                const marker = L.marker([sensor.lat, sensor.lng], {icon: icon})
+                    .addTo(map)
+                    .bindPopup(`
+                        <strong>${sensor.name}</strong><br>
+                        Température: ${sensor.temp}°C<br>
+                        Humidité: ${Math.floor(Math.random() * 15 + 35)}%<br>
+                        Vent: ${Math.floor(Math.random() * 6 + 10)} km/h<br>
+                        Statut: ${getStatusText(sensor.status)}
+                    `);
+                
+                markers.push({
+                    id: sensor.id,
+                    marker: marker,
+                    data: sensor
+                });
+            });
+        }
+        
+        // Fonction pour mettre à jour les marqueurs sur la carte
+        function updateMapMarkers() {
+            markers.forEach(item => {
+                // Simuler des changements de température pour chaque capteur
+                const tempChange = (Math.random() * 0.6 - 0.3).toFixed(1);
+                item.data.temp = parseFloat((parseFloat(item.data.temp) + parseFloat(tempChange)).toFixed(1));
+                
+                // Déterminer le statut en fonction de la température
+                if (item.data.temp > 32) {
+                    item.data.status = "danger";
+                } else if (item.data.temp > 28) {
+                    item.data.status = "warning";
+                } else {
+                    item.data.status = "normal";
+                }
+                
+                // Mettre à jour l'icône
+                const icon = L.divIcon({
+                    className: `sensor-marker ${item.data.status}`,
+                    html: `<div>${item.data.temp}°</div>`,
+                    iconSize: [40, 40]
+                });
+                
+                item.marker.setIcon(icon);
+                
+                // Mettre à jour le popup
+                item.marker.setPopupContent(`
+                    <strong>${item.data.name}</strong><br>
+                    Température: ${item.data.temp}°C<br>
+                    Humidité: ${Math.floor(Math.random() * 15 + 35)}%<br>
+                    Vent: ${Math.floor(Math.random() * 6 + 10)} km/h<br>
+                    Statut: ${getStatusText(item.data.status)}
+                `);
+                
+                // Mettre à jour le compteur d'alertes
+                updateAlertCounter();
+            });
+        }
+        
+        // Fonction pour obtenir le texte du statut en français
+        function getStatusText(status) {
+            switch(status) {
+                case "normal": return "Normal";
+                case "warning": return "Attention";
+                case "danger": return "Danger";
+                default: return status;
+            }
+        }
+        
+        // Fonction pour mettre à jour le compteur d'alertes
+        function updateAlertCounter() {
+            const warningCount = markers.filter(item => item.data.status === "warning").length;
+            const dangerCount = markers.filter(item => item.data.status === "danger").length;
+            const totalAlerts = warningCount + dangerCount;
+            
+            const alertsDisplay = document.getElementById('alerts-display');
+            alertsDisplay.textContent = totalAlerts;
+            
+            // Mettre à jour la classe selon le nombre d'alertes
+            if (dangerCount > 0) {
+                alertsDisplay.className = "temp-high";
+            } else if (warningCount > 0) {
+                alertsDisplay.className = "temp-warning";
+            } else {
+                alertsDisplay.className = "temp-normal";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -78,7 +78,7 @@ nav {
 /* Hero Section */
 .hero {
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/api/placeholder/1200/500') no-repeat center center/cover;
-    background-image: url("futuristic_shelter_resistant_to_forest_fire_2409122288.png");
+    background-image: url("assets/abri-incendie.png");
     height: 60vh;
     display: flex;
     flex-direction: column;
